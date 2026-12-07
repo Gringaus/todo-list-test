@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#edf1ec" />
+    <meta name="description" content="Простой список задач, который сохраняется в вашем браузере." />
+    <title>Листок — список задач</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="side-panel" aria-label="О приложении">
+        <a class="brand" href="./" aria-label="Листок — главная">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 28 28" fill="none">
+              <path d="M7 14.5 11.5 19 21 9.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
+          <span>листок</span>
+        </a>
+
+        <div class="side-intro">
+          <p class="current-date" id="current-date"></p>
+          <h2>Чуть больше порядка, день за днём.</h2>
+          <p class="side-description">Запишите главное и двигайтесь в своём темпе.</p>
+        </div>
+
+        <div class="progress-card">
+          <div class="progress-heading">
+            <span>Выполнено</span>
+            <span id="progress-label">0 из 0</span>
+          </div>
+          <div class="progress-track" id="progressbar" role="progressbar" aria-label="Выполненные задачи" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0">
+            <span class="progress-fill" id="progress-fill"></span>
+          </div>
+          <p class="progress-caption" id="progress-caption">Добавьте первую задачу, чтобы начать.</p>
+        </div>
+
+        <div class="side-bottom" aria-hidden="true">
+          <span class="side-bottom-line"></span>
+          <span>Один шаг за раз</span>
+        </div>
+      </aside>
+
+      <main class="main-panel">
+        <header class="page-heading">
+          <div>
+            <h1>Список задач</h1>
+            <p>Добавляйте планы, отмечайте сделанное и удаляйте лишнее.</p>
+          </div>
+          <span class="total-label" id="task-counter" aria-live="polite">0 задач</span>
+        </header>
+
+        <form class="task-form" id="task-form">
+          <label class="visually-hidden" for="task-input">Новая задача</label>
+          <span class="input-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+            </svg>
+          </span>
+          <input id="task-input" name="task" type="text" maxlength="160" autocomplete="off" placeholder="Например, подготовить презентацию" required />
+          <button class="add-button" type="submit">Добавить</button>
+        </form>
+
+        <section class="task-section" aria-label="Ваш список задач">
+          <div class="list-toolbar">
+            <div class="filters" role="group" aria-label="Показать задачи">
+              <button class="filter-button is-selected" type="button" data-filter="all" aria-pressed="true">Все <span class="filter-count" data-count="all">0</span></button>
+              <button class="filter-button" type="button" data-filter="active" aria-pressed="false">Активные <span class="filter-count" data-count="active">0</span></button>
+              <button class="filter-button" type="button" data-filter="completed" aria-pressed="false">Готово <span class="filter-count" data-count="completed">0</span></button>
+            </div>
+            <button class="clear-button" id="clear-completed" type="button" hidden>Удалить выполненные</button>
+          </div>
+
+          <ul class="task-list" id="task-list" aria-label="Задачи"></ul>
+
+          <div class="empty-state" id="empty-state" hidden>
+            <div class="empty-illustration" aria-hidden="true">
+              <svg viewBox="0 0 88 88" fill="none">
+                <rect x="17" y="14" width="54" height="62" rx="11" fill="#F2F6F0" stroke="#DCE7DD" stroke-width="1.5" />
+                <path d="M31 34h27M31 45h21" stroke="#A8B8AA" stroke-width="2.4" stroke-linecap="round" />
+                <path d="m31 58 4 4 8-9" stroke="#4E795D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+                <circle cx="67" cy="21" r="8" fill="#E2EEE3" />
+                <path d="M67 17.5v7M63.5 21h7" stroke="#4E795D" stroke-width="1.5" stroke-linecap="round" />
+              </svg>
+            </div>
+            <h2 id="empty-title">Пока задач нет</h2>
+            <p id="empty-message">Начните с простого — добавьте первую задачу выше.</p>
+          </div>
+        </section>
+
+        <footer class="main-footer">
+          <span class="footer-dot" aria-hidden="true"></span>
+          <span id="storage-hint" role="status">Список сохраняется в этом браузере</span>
+          <span class="footer-note">Без регистрации</span>
+        </footer>
+      </main>
+    </div>
+  </body>
+</html>
